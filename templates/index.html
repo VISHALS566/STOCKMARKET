@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stock News & Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    async function fetchSuggestions() {
+      const query = document.getElementById('query').value;
+      const list = document.getElementById('suggestions');
+      list.innerHTML = '';
+      if(query.length < 2) return;
+      const res = await fetch(`/suggest?q=${query}`);
+      const suggestions = await res.json();
+      suggestions.forEach(stock => {
+        const li = document.createElement('li');
+        li.textContent = stock;
+        li.onclick = () => { document.getElementById('query').value = stock; list.innerHTML = ''; };
+        list.appendChild(li);
+      });
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>📈 Stock News & Prediction</h1>
+    <form method="post">
+      <input type="text" id="query" name="query" placeholder="Type stock name..." onkeyup="fetchSuggestions()" autocomplete="off">
+      <ul id="suggestions"></ul>
+      <button type="submit">Get News & Prediction</button>
+    </form>
+
+    {% if last_data %}
+    <h2>Last 5 Days Stock Data</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            {% for col in last_data[0].keys() %}
+            <th>{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in last_data %}
+          <tr>
+            {% for val in row.values() %}
+            <td>{{ val }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if articles %}
+    <h2>📰 News Headlines for {{ query }}</h2>
+    <ul>
+      {% for article in articles %}
+      <li><a href="{{ article['url'] }}" target="_blank">{{ article['title'][:80] }}{% if article['title']|length > 80 %}...{% endif %}</a></li>
+      {% endfor %}
+    </ul>
+    <p>Average Sentiment Score: {{ avg_sentiment|round(3) }}</p>
+    {% endif %}
+
+    {% if predicted_price %}
+    <h2>💹 Predictions</h2>
+    <p>Predicted Next Day Closing Price: {{ predicted_price|round(2) }}</p>
+    <p>Adjusted for Sentiment: {{ adjusted_price|round(2) }}</p>
+    <p>RMSE: {{ rmse|round(2) }}, R² Score: {{ r2|round(3) }}</p>
+    <p>Approx Variation (₹): ±{{ approx_variation|round(2) }}</p>
+    {% endif %}
+  </div>
+</body>
+</html>

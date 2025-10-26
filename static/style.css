@@ -1,0 +1,103 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f0f4f8;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #1a73e8;
+}
+
+form {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    width: 300px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 20px;
+    margin-left: 10px;
+    background: #1a73e8;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #155ab6;
+}
+
+#suggestions {
+    list-style: none;
+    padding: 0;
+    margin: 5px auto;
+    max-width: 320px;
+    text-align: left;
+}
+
+#suggestions li {
+    padding: 8px;
+    background: #e9f0fb;
+    margin-top: 2px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#suggestions li:hover {
+    background: #d0e2ff;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    min-width: 1000px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #1a73e8;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+ul li a {
+    text-decoration: none;
+    color: #1a73e8;
+}
+
+ul li a:hover {
+    text-decoration: underline;
+}

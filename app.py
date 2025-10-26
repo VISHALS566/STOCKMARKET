@@ -129,5 +129,5 @@ def suggest():
     suggestions = df[df['NAME OF COMPANY'].str.upper().str.contains(q)]['NAME OF COMPANY'].tolist()[:10]
     return jsonify(suggestions)
 
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
